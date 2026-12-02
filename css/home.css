@@ -165,27 +165,10 @@
   background: linear-gradient(180deg, transparent 40%, rgb(12 12 12 / 0.85));
   transition: opacity 600ms;
 }
-.hx-panel__no {
-  position: absolute; top: 18px; left: calc(var(--skew) + 10px);
-  font-family: var(--f-condensed); font-size: 18px; color: var(--c-orange);
-}
-.hx-panel__name {
-  position: absolute; left: calc(var(--skew) * 0.5 + 6px); bottom: 70px;
-  transform-origin: left bottom; transform: rotate(-90deg) translateY(100%);
-  font-family: var(--f-condensed); font-size: clamp(40px, 4.6vw, 76px); line-height: 0.9;
-  text-transform: uppercase; color: var(--c-cream); white-space: nowrap;
-  transition: transform 600ms var(--ease-out), color var(--dur-fast);
-}
-.hx-panel__count {
-  position: absolute; left: calc(var(--skew) * 0.15 + 18px); bottom: 26px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--c-cream);
-}
 @media (hover: hover) and (min-width: 901px) {
   .hx-panel:hover, .hx-panel:focus-within { flex-grow: 2.2; }
   .hx-panel:hover .hx-panel__link img,
   .hx-panel:focus-within .hx-panel__link img { filter: grayscale(0) brightness(0.9); transform: scale(1.04); }
-  .hx-panel:hover .hx-panel__name,
-  .hx-panel:focus-within .hx-panel__name { transform: rotate(0deg) translateY(0); color: var(--c-orange); }
 }
 
 /* Drop: hang tag ---------------------------------------------------------------------------- */
@@ -273,9 +256,6 @@
   .hx-panel:first-child { margin-top: 0; }
   .hx-panel__link { height: 170px; clip-path: polygon(0 26px, 100% 0, 100% calc(100% - 26px), 0 100%); }
   .hx-panel__link img { filter: grayscale(1) brightness(0.6); }
-  .hx-panel__name { left: var(--gutter); bottom: 50px; transform: none; font-size: 52px; }
-  .hx-panel__no { left: auto; right: var(--gutter); top: 34px; }
-  .hx-panel__count { left: var(--gutter); bottom: 34px; }
 
   .hx-drop__inner { grid-template-columns: minmax(0, 1fr); }
   .hx-tag { margin: -60px 6px 0; transform: rotate(1.5deg); }
@@ -303,9 +283,6 @@
 .hx-strip { margin-inline: 0; }
 .hx-panel:first-child .hx-panel__link { clip-path: polygon(0 0, 100% 0, calc(100% - var(--skew)) 100%, 0 100%); }
 .hx-panel:last-child .hx-panel__link { clip-path: polygon(var(--skew) 0, 100% 0, 100% 100%, 0 100%); }
-.hx-panel:first-child .hx-panel__no { left: 24px; }
-.hx-panel:first-child .hx-panel__name { left: 40px; }
-.hx-panel:first-child .hx-panel__count { left: 24px; }
 
 @media (max-width: 900px) {
   .hx-strip { --skew: 0px; }
@@ -313,28 +290,48 @@
   .hx-panel__link { clip-path: polygon(0 26px, 100% 0, 100% calc(100% - 26px), 0 100%); }
   .hx-panel:first-child .hx-panel__link { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 0 100%); }
   .hx-panel:last-child .hx-panel__link { clip-path: polygon(0 26px, 100% 0, 100% 100%, 0 100%); }
-  .hx-panel:first-child .hx-panel__no { left: auto; }
-  .hx-panel__name { left: var(--gutter); }
-  .hx-panel__count { left: var(--gutter); }
 }
 
-/* vertical names via writing-mode (box stays where it is positioned) */
-.hx-panel__name {
-  writing-mode: vertical-rl; transform: rotate(180deg);
-  left: calc(var(--skew) * 0.5 + 4px); bottom: 64px;
-  transition: color var(--dur-fast), letter-spacing 600ms var(--ease-out);
-}
-.hx-panel:first-child .hx-panel__name { left: 24px; }
-@media (hover: hover) and (min-width: 901px) {
-  .hx-panel:hover .hx-panel__name,
-  .hx-panel:focus-within .hx-panel__name { transform: rotate(180deg); color: var(--c-orange); letter-spacing: 0.04em; }
-}
-@media (max-width: 900px) {
-  .hx-panel__name, .hx-panel:first-child .hx-panel__name { writing-mode: horizontal-tb; transform: none; left: var(--gutter); bottom: 50px; }
-}
-.hx-panel__name { transform-origin: 50% 50%; }
 @media (max-width: 900px) {
   .hx-row.is-active .hx-row__meta { color: var(--c-muted); }
   .hx-row.is-active .hx-row__rating .stars { background: linear-gradient(90deg, var(--c-orange) calc(var(--r) / 5 * 100%), var(--c-line-strong) 0); }
   .hx-row.is-active .hx-row__rating .rating__count { color: var(--c-muted); }
+}
+
+/* Index labels: horizontal names on a cream tag at the bottom-left of each panel.
+   The bottom-left corner is never cut by the skew, and the name scales with the
+   panel's own width (container units), so long names like "Accessories" always fit. */
+.hx-panel__link { container-type: inline-size; }
+.hx-panel__label {
+  position: absolute; left: 16px; bottom: 22px;
+  display: grid; gap: 4px;
+  max-width: calc(100% - var(--skew) - 28px);
+  padding: 10px 14px 12px;
+  background: var(--c-cream); color: var(--c-ink);
+  border-left: 4px solid var(--c-orange);
+  transition: background-color var(--dur-fast), transform 600ms var(--ease-out);
+}
+.hx-panel__meta {
+  display: flex; align-items: baseline; gap: 10px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--c-ink) 65%, transparent);
+}
+.hx-panel__no { font-family: var(--f-condensed); font-size: 14px; letter-spacing: 0.04em; color: var(--c-orange); }
+.hx-panel__name {
+  display: block;
+  font-family: var(--f-condensed); line-height: 0.92; text-transform: uppercase; white-space: nowrap;
+  font-size: clamp(16px, (100cqi - var(--skew) - 64px) / 5, 46px);
+}
+@media (hover: hover) and (min-width: 901px) {
+  .hx-panel:hover .hx-panel__label,
+  .hx-panel:focus-within .hx-panel__label { background: var(--c-orange); transform: translateY(-6px); }
+  .hx-panel:hover .hx-panel__no,
+  .hx-panel:focus-within .hx-panel__no { color: var(--c-ink); }
+}
+@media (max-width: 900px) {
+  .hx-panel__label { left: var(--gutter); bottom: 36px; max-width: calc(100% - 2 * var(--gutter)); }
+  .hx-panel__name { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-panel__label { transition: none; }
 }
