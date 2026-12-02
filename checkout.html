@@ -49,9 +49,6 @@
         <button class="header-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="header-search" data-search-toggle>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
         </button>
-        <button class="header-btn" type="button" aria-label="Account" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-dialog" data-account-open>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20.5v-1.2a4.3 4.3 0 0 1 4.3-4.3h6.4a4.3 4.3 0 0 1 4.3 4.3v1.2z"/></svg>
-        </button>
         <button class="header-btn header-btn--bag" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cart-drawer" data-cart-open>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-.9 11.2a1.4 1.4 0 0 1-1.4 1.3H7.3a1.4 1.4 0 0 1-1.4-1.3z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
           <span class="header-btn__badge" aria-hidden="true" data-cart-badge hidden></span>
@@ -123,26 +120,6 @@
         <button class="ng-btn ng-btn--cream" type="button" data-cart-checkout>Checkout</button>
         <a class="ng-btn ng-btn--outline" href="shop.html" data-cart-continue>Continue shopping</a>
       </div>
-    </div>
-  </div>
-
-  <div class="ng-dialog ng-dialog--modal" id="account-dialog" hidden>
-    <div class="ng-dialog__overlay" data-dialog-close></div>
-    <div class="ng-dialog__panel account" role="dialog" aria-modal="true" aria-labelledby="account-title" aria-describedby="account-desc" tabindex="-1">
-      <div class="ng-dialog__head">
-        <h2 class="ng-dialog__title" id="account-title">Account</h2>
-        <button class="header-btn ng-dialog__close" type="button" aria-label="Close account" data-dialog-close>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <p class="account__text" id="account-desc">Member accounts are launching soon. Get early access to drops and order tracking.</p>
-      <form class="account__form" novalidate data-account-form>
-        <label class="account__label" for="account-email">Email address</label>
-        <input class="account__input" id="account-email" data-dialog-initial type="email" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="account-email-error">
-        <p class="account__error" id="account-email-error" hidden></p>
-        <button class="ng-btn ng-btn--cream" type="submit">Notify me</button>
-      </form>
-      <p class="account__done" tabindex="-1" data-account-done hidden>You&rsquo;re on the list.</p>
     </div>
   </div>
 

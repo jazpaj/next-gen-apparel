@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Shared dialogs (bag drawer, account modal), bag badge, add-to-bag toast.
-   Behavior: js/header.js (NGDialog, account) + js/cart.js (NGCart).
+   Shared dialogs (bag drawer), bag badge, add-to-bag toast.
+   Behavior: js/header.js (NGDialog) + js/cart.js (NGCart).
    ========================================================================== */
 
 body.dialog-open { overflow: hidden; }
@@ -76,18 +76,6 @@ body.dialog-open { overflow: hidden; }
   transition: transform var(--dur-slow) var(--ease-out);
 }
 .ng-dialog--drawer.is-open .ng-dialog__panel { transform: none; }
-
-/* Modal: centered card */
-.ng-dialog--modal { display: grid; place-items: center; padding: 16px; }
-.ng-dialog--modal[hidden] { display: none; }
-.ng-dialog--modal .ng-dialog__panel {
-  position: relative;
-  width: min(480px, 100%); max-height: calc(100% - 32px); overflow-y: auto;
-  opacity: 0; transform: translateY(16px);
-  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
-}
-.ng-dialog--modal.is-open .ng-dialog__panel { opacity: 1; transform: none; }
-.ng-dialog--modal .ng-dialog__head { min-height: 72px; border-bottom: 0; }
 
 /* Cart ------------------------------------------------------------------- */
 .cart__headcount { font-size: 14px; font-weight: 600; letter-spacing: var(--tracking-nav); color: var(--c-muted); }
@@ -168,35 +156,6 @@ body.dialog-open { overflow: hidden; }
   font-size: 14px;
 }
 
-/* Account ---------------------------------------------------------------- */
-.account__text { padding: 0 28px; color: var(--c-muted); }
-.account__form { display: grid; gap: 8px; padding: 20px 28px 28px; }
-.account__label { font-size: 12px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase; }
-.account__input {
-  height: 52px; padding: 0 16px;
-  background: transparent;
-  border: 1px solid var(--c-line-strong); border-radius: 2px;
-  font-size: 16px; color: var(--c-cream);
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-.account__input::placeholder { color: var(--c-muted); }
-.account__input:focus { outline: none; border-color: var(--c-cream); }
-.account__input:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 2px; }
-.account__input[aria-invalid="true"] { border-color: var(--c-orange); }
-.account__error { font-size: 13px; color: var(--c-orange-2); }
-.account__error[hidden] { display: none; }
-.account__form .ng-btn { margin-top: 8px; }
-.account__done {
-  margin: 20px 28px 28px;
-  padding: 14px 16px;
-  border-left: 2px solid var(--c-orange);
-  background: var(--c-surface);
-  font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
-  outline: none;
-}
-.account__done[hidden] { display: none; }
-.account__form[hidden] { display: none; }
-
 /* Toast ------------------------------------------------------------------ */
 .cart-toast-region {
   position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -228,8 +187,8 @@ body.dialog-open { overflow: hidden; }
 @media (hover: hover) { .cart-toast__btn:hover { background: var(--c-ink); color: var(--c-cream); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ng-dialog--drawer .ng-dialog__panel, .ng-dialog--modal .ng-dialog__panel, .cart-toast { transition: none; }
-  .ng-dialog--modal .ng-dialog__panel, .cart-toast { transform: none; }
+  .ng-dialog--drawer .ng-dialog__panel, .cart-toast { transition: none; }
+  .cart-toast { transform: none; }
 }
 
 /* Mobile ----------------------------------------------------------------- */
@@ -239,8 +198,5 @@ body.dialog-open { overflow: hidden; }
   .cart__list, .cart__empty, .cart__foot { padding-left: var(--gutter); padding-right: var(--gutter); }
   .cart-line { grid-template-columns: 72px 1fr; gap: 12px; }
   .cart-line__img { width: 72px; height: 86px; }
-  .account__text, .account__form { padding-left: var(--gutter); padding-right: var(--gutter); }
-  .account__done { margin-inline: var(--gutter); }
-  .ng-dialog--modal { padding: 12px; }
   .cart-toast-region { right: 12px; left: 12px; width: auto; }
 }

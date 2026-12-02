@@ -1,4 +1,4 @@
-/* Header: scrolled state, search bar, overlay menu, shared dialogs (bag drawer, account) */
+/* Header: scrolled state, search bar, overlay menu, shared dialogs (bag drawer) */
 
 /* NGDialog — shared modal behavior for .ng-dialog wrappers: focus trap, Escape /
    overlay / [data-dialog-close] closes, focus returns to the opener, body scroll lock.
@@ -113,40 +113,6 @@ window.NGDialog = window.NGDialog || (() => {
     });
     const current = new URLSearchParams(location.search).get('q');
     if (current && /(^|\/)shop\.html$/.test(location.pathname)) searchInput.value = current;
-  }
-
-  /* Account: "coming soon" dialog with a local-only early-access signup */
-  const accountBtn = header.querySelector('[data-account-open]');
-  const accountDlg = document.getElementById('account-dialog');
-  if (accountBtn && accountDlg) {
-    accountBtn.addEventListener('click', () => {
-      if (searchPanel && !searchPanel.hidden) setSearch(false, false);
-      window.NGDialog.open(accountDlg, accountBtn);
-    });
-    const form = accountDlg.querySelector('[data-account-form]');
-    const done = accountDlg.querySelector('[data-account-done]');
-    const email = form.elements.email;
-    const err = document.getElementById('account-email-error');
-    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    const check = () => {
-      email.setCustomValidity('');
-      const v = email.value.trim();
-      const msg = !v ? 'Please enter your email address.'
-        : (!EMAIL_RE.test(v) || !email.checkValidity()) ? 'Please enter a valid email address, like name@example.com.' : '';
-      email.setCustomValidity(msg);
-      if (msg) { email.setAttribute('aria-invalid', 'true'); err.textContent = msg; err.hidden = false; }
-      else { email.removeAttribute('aria-invalid'); err.textContent = ''; err.hidden = true; }
-      return !msg;
-    };
-    email.addEventListener('input', () => { if (email.getAttribute('aria-invalid') === 'true') check(); });
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!check()) { email.focus(); return; }
-      // No backend: nothing is sent anywhere.
-      form.hidden = true;
-      done.hidden = false;
-      done.focus();
-    });
   }
 
   /* Overlay menu */
