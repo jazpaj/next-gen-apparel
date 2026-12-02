@@ -349,3 +349,24 @@
   .js .cf-draw .cf-draw__line,
   .js .cf-draw .cf-draw__head { stroke-dashoffset: 0 !important; transition: none !important; }
 }
+
+/* Help / legal bar under the footer collage ------------------------------------------------------ */
+.cf-legal { padding-block: 28px 32px; border-top: 1px solid var(--c-line); }
+.cf-legal__nav ul { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.cf-legal__nav a {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-text);
+  transition: color var(--dur-fast);
+}
+.cf-legal__nav a:hover { color: var(--c-orange); }
+.cf-legal__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 22px; }
+.cf-legal__co { font-size: 12px; color: var(--c-muted); }
+.cf-legal__co span { margin-left: 8px; padding-left: 10px; border-left: 1px solid var(--c-line-strong); }
+.cf-pay { display: flex; flex-wrap: wrap; gap: 6px; }
+.cf-pay li {
+  padding: 5px 9px; border: 1px solid var(--c-line-strong); border-radius: 3px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted);
+}
+@media (max-width: 560px) {
+  .cf-legal__nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .cf-legal__co span { display: block; margin: 6px 0 0; padding: 0; border: 0; }
+}

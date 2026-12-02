@@ -689,3 +689,6 @@
   .grid:not(.is-list) .promo { grid-column: 1 / -1; order: -1; }
   .grid:not(.is-list) .promo .promo__link { aspect-ratio: 16 / 5.5; }
 }
+
+.qv__details a { text-decoration: underline; text-decoration-color: var(--c-line-strong); text-underline-offset: 3px; transition: color var(--dur-fast); }
+.qv__details a:hover { color: var(--c-orange); }

@@ -13,7 +13,8 @@ def inc(m):
 for src in sorted((root / "src").glob("*.src.html")):
     html = src.read_text()
     page = re.search(r"<!-- @page (\S+) -->\n?", html)
-    html = re.sub(r"<!-- @include (\S+) -->", inc, html)
+    for _ in range(4):  # partials may include partials (e.g. the help sidebar)
+        html = re.sub(r"<!-- @include (\S+) -->", inc, html)
     if page:
         html = html.replace(page.group(0), "")
         html = html.replace(f'data-nav="{page.group(1)}"', f'data-nav="{page.group(1)}" aria-current="page"')

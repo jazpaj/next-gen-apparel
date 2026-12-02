@@ -769,3 +769,8 @@ input.co-field__control:not(:placeholder-shown) + .co-field__label,
   .co-swoosh__path { stroke-dashoffset: 0; animation: none !important; }
   .co.is-confirmed .co-confirm { animation: none; }
 }
+
+/* Agreement line under "Place order" */
+.co-legal { margin-top: 12px; font-size: 12px; line-height: 1.6; text-align: center; color: var(--c-muted); }
+.co-legal a { color: var(--c-cream); text-decoration: underline; text-underline-offset: 2px; }
+.co-legal a:hover { color: var(--c-orange); }
