@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Placeholder image: Core Utility Pouch — Bone">
+<rect width="800" height="800" fill="#e8e1d2"/>
+<g fill="#141414" opacity=".06"><path d="M91 0h70L-39 800h-70zM271 0h70L141 800h-70zM451 0h70L321 800h-70zM631 0h70L501 800h-70z"/></g>
+<text x="400" y="108" text-anchor="middle" fill="#ff5a00" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="4">/// NGA-256</text>
+<circle cx="366" cy="150" r="11" fill="#e8e1d2" stroke="#141414" stroke-opacity=".5" stroke-width="2"/><circle cx="400" cy="150" r="11" fill="#1c1c1c" stroke="#141414" stroke-opacity=".5" stroke-width="2"/><circle cx="434" cy="150" r="11" fill="#4b4f22" stroke="#141414" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(400 360) rotate(-5) translate(-168 -168) scale(10.5)" fill="none" stroke="#141414" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h18a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2z"/><path d="M9 12C10 7 12.5 4.5 16 4.5S22 7 23 12"/><path d="M5 17.5h22"/><path d="M14 17.5v3h4v-3"/></g>
+<text x="400" y="588" text-anchor="middle" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" letter-spacing="1"><tspan x="400" dy="0">CORE UTILITY</tspan><tspan x="400" dy="48">POUCH — BONE</tspan></text>
+<text x="400" y="712" text-anchor="middle" fill="#141414" fill-opacity=".6" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="4">WOMEN'S · ACCESSORIES</text>
+<text x="400" y="746" text-anchor="middle" fill="#ff5a00" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="5">PLACEHOLDER</text>
+</svg>

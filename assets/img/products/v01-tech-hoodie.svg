@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Placeholder image: V-01 Tech Hoodie">
+<rect width="800" height="800" fill="#1c1c1c"/>
+<g fill="#f2ede3" opacity=".06"><path d="M101 0h70L-29 800h-70zM281 0h70L151 800h-70zM461 0h70L331 800h-70zM641 0h70L511 800h-70z"/></g>
+<text x="400" y="108" text-anchor="middle" fill="#ff5a00" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="4">/// NGA-001</text>
+<circle cx="383" cy="150" r="11" fill="#1c1c1c" stroke="#f2ede3" stroke-opacity=".5" stroke-width="2"/><circle cx="417" cy="150" r="11" fill="#5d5d5b" stroke="#f2ede3" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(400 360) rotate(3) translate(-168 -168) scale(10.5)" fill="none" stroke="#f2ede3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 5.5C10 6.5 9 8.5 9 11l-3.5 2L3 25.5l3.5 1 2-8.5V28h15V18l2 8.5 3.5-1L26.5 13 23 11c0-2.5-1-4.5-3.5-5.5"/><path d="M12.5 5.5c.8-1.2 2.1-1.8 3.5-1.8s2.7.6 3.5 1.8c1.2 1.8.6 4.6-1 6.2L16 14l-2.5-2.3c-1.6-1.6-2.2-4.4-1-6.2z"/><path d="M14.8 13v3.2M17.2 13v3.2M11 22.5h10M16 14v8.5"/></g>
+<text x="400" y="612" text-anchor="middle" fill="#f2ede3" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" letter-spacing="1"><tspan x="400" dy="0">V-01 TECH HOODIE</tspan></text>
+<text x="400" y="712" text-anchor="middle" fill="#f2ede3" fill-opacity=".6" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="4">WOMEN'S · HOODIES</text>
+<text x="400" y="746" text-anchor="middle" fill="#ff5a00" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="5">PLACEHOLDER</text>
+</svg>

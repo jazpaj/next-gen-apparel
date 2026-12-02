@@ -48,8 +48,8 @@ window.NGOrders = window.NGOrders || (() => {
     id: 'NGA-100248', email: 'demo@nextgenapparel.ph', demo: true,
     createdAt: Date.now() - 2 * DAY - 5 * HOUR,
     items: [
-      { id: 'v01-tech-hoodie', name: 'V-01 Tech Hoodie', price: 139, image: 'assets/img/product-tech-hoodie.webp', size: 'M', color: 'Black', qty: 1 },
-      { id: 'signature-cap', name: 'Signature Cap', price: 49, image: 'assets/img/product-signature-cap.webp', size: 'One size', color: 'Black', qty: 1 },
+      { id: 'v01-tech-hoodie', name: 'V-01 Tech Hoodie', price: 139, image: 'assets/img/products/v01-tech-hoodie.svg', size: 'M', color: 'Black', qty: 1 },
+      { id: 'signature-cap', name: 'Signature Cap', price: 49, image: 'assets/img/products/signature-cap.svg', size: 'One size', color: 'Black', qty: 1 },
     ],
     subtotal: 188, discount: 0, shipping: 0, total: 188, promo: null,
     shippingMethod: 'standard',

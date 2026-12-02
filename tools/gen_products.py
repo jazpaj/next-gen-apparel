@@ -279,14 +279,95 @@ for p in products:
     spec.append(['Made', f"Designed in Manila. Produced in a run of {r.choice([150, 200, 250, 300, 400])} pieces."])
     p += [rating, reviews, spec]
 
+# ---------------------------------------------------------------- Gender
+# Every product is Men's or Women's; split differs per category. Seeded per id.
+WOMEN_SHARE = {'tees': 0.45, 'hoodies': 0.5, 'pants': 0.4, 'jackets': 0.42, 'accessories': 0.48}
+for p in products:
+    p.append('women' if random.Random('gender:' + p[0]).random() < WOMEN_SHARE[p[2]] else 'men')
+for cat in TARGET:  # every category x gender keeps in-stock pieces
+    for g in ('men', 'women'):
+        assert sum(1 for p in products if p[2] == cat and p[14] == g and p[6] == 'in-stock') >= 5, (cat, g)
+
+# ---------------------------------------------------------------- Placeholders
+# One unique SVG per product (assets/img/products/<id>.svg) until real photos exist.
+# Swap a file (or the path in the row) for the real photo later.
+ICON = {
+  'hoodie': ['M12.5 5.5C10 6.5 9 8.5 9 11l-3.5 2L3 25.5l3.5 1 2-8.5V28h15V18l2 8.5 3.5-1L26.5 13 23 11c0-2.5-1-4.5-3.5-5.5',
+             'M12.5 5.5c.8-1.2 2.1-1.8 3.5-1.8s2.7.6 3.5 1.8c1.2 1.8.6 4.6-1 6.2L16 14l-2.5-2.3c-1.6-1.6-2.2-4.4-1-6.2z',
+             'M14.8 13v3.2M17.2 13v3.2M11 22.5h10M16 14v8.5'],
+  'jacket': ['M12 4.5 8.5 7 5 9.5 3.5 26l3.5.8 1.5-11V28h15V15.8l1.5 11 3.5-.8L27 9.5 23.5 7 20 4.5',
+             'M12 4.5h8l-1.5 3.5L16 9.5 13.5 8z',
+             'M16 9.5V28M12 4.5 13 12l3-2.5M20 4.5 19 12l-3-2.5M10.5 17h3.5M18 17h3.5M10.5 22h3.5M18 22h3.5'],
+  'tee': ['M12 5 6.5 7 2.5 12.5l4 3 2.5-2.5V27h14V13l2.5 2.5 4-3L25.5 7 20 5c-.5 1.8-2 3-4 3s-3.5-1.2-4-3z', 'M9 13V9M23 13V9'],
+  'cargo': ['M9 4h14l1.5 24h-6L16 11.5 13.5 28h-6z', 'M9 7.5h14M16 7.5v4M11.5 7.5c0 2-1 3.5-2.6 4M20.5 7.5c0 2 1 3.5 2.6 4',
+            'M8.6 15h4v5h-4.3M23.4 15h-4v5h4.3'],
+  'cap': ['M9 21c0-7.5 4.5-12 10-12s9.5 4 9.5 10.5V21', 'M9 21c6.5-1.6 13-1.6 19.5 0',
+          'M9 21c-2.6.4-5 1.4-6 2.9 3.2 1 7.4.6 11.5-1.6', 'M19 9c-2.8 2.8-4.2 6.6-4.3 11M19 9c2.4 2.6 3.6 6.3 3.8 10.6M19 8v1'],
+  'sling': ['M7 12h18a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2z',
+            'M9 12C10 7 12.5 4.5 16 4.5S22 7 23 12', 'M5 17.5h22', 'M14 17.5v3h4v-3'],
+}
+TONE = {  # first colour -> (background, ink, accent)
+  'black': ('#1c1c1c', '#f2ede3', '#ff5a00'), 'grey': ('#5d5d5b', '#f2ede3', '#ff5a00'),
+  'cream': ('#e8e1d2', '#141414', '#ff5a00'), 'orange': ('#ff5a00', '#141414', '#141414'),
+  'olive': ('#4b4f22', '#f2ede3', '#ff8a3d'),
+}
+IMG_DIR = ROOT / 'assets' / 'img' / 'products'
+IMG_DIR.mkdir(parents=True, exist_ok=True)
+for old in IMG_DIR.glob('*.svg'):
+    old.unlink()
+
+def xml(t):
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+def wrap(text, width=18):
+    lines, cur = [], ''
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur); cur = w
+        else:
+            cur = f'{cur} {w}'.strip()
+    lines.append(cur)
+    return lines[:3]
+
+GENDER_LABEL = {'men': "Men's", 'women': "Women's"}
+for i, p in enumerate(products, 1):
+    pid, name, cat, colors, key, gender = p[0], p[1], p[2], p[4], p[9], p[14]
+    bg, ink, acc = TONE[colors[0]]
+    r = random.Random('ph:' + pid)
+    tilt = r.choice([-8, -5, -3, 3, 5, 8])
+    off = r.randrange(-30, 31)
+    code = f'NGA-{i:03d}'
+    paths = ''.join(f'<path d="{d}"/>' for d in ICON[key])
+    # Centred layout: survives being cropped to a tall frame (quick view) on either side.
+    lines = wrap(name, 16)
+    title = ''.join(f'<tspan x="400" dy="{0 if k == 0 else 48}">{xml(t.upper())}</tspan>' for k, t in enumerate(lines))
+    n = len(colors)
+    dots = ''.join(f'<circle cx="{400 - (n - 1) * 17 + k * 34}" cy="150" r="11" fill="{TONE[c][0]}" stroke="{ink}" stroke-opacity=".5" stroke-width="2"/>'
+                   for k, c in enumerate(colors))
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Placeholder image: {xml(name)}">
+<rect width="800" height="800" fill="{bg}"/>
+<g fill="{ink}" opacity=".06"><path d="M{120 + off} 0h70L{-10 + off} 800h-70zM{300 + off} 0h70L{170 + off} 800h-70zM{480 + off} 0h70L{350 + off} 800h-70zM{660 + off} 0h70L{530 + off} 800h-70z"/></g>
+<text x="400" y="108" text-anchor="middle" fill="{acc}" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="4">/// {code}</text>
+{dots}
+<g transform="translate(400 360) rotate({tilt}) translate(-168 -168) scale(10.5)" fill="none" stroke="{ink}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">{paths}</g>
+<text x="400" y="{612 - 24 * (len(lines) - 1)}" text-anchor="middle" fill="{ink}" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" letter-spacing="1">{title}</text>
+<text x="400" y="712" text-anchor="middle" fill="{ink}" fill-opacity=".6" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="4">{GENDER_LABEL[gender].upper()} · {cat.upper()}</text>
+<text x="400" y="746" text-anchor="middle" fill="{acc}" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="5">PLACEHOLDER</text>
+</svg>
+"""
+    (IMG_DIR / f'{pid}.svg').write_text(svg, encoding='utf-8')
+    p[9] = f'assets/img/products/{pid}.svg'
+
 counts = {c: sum(1 for p in products if p[2] == c) for c in TARGET}
 avail = {a: sum(1 for p in products if p[6] == a) for a in ('in-stock', 'pre-order')}
+genders = {g: sum(1 for p in products if p[14] == g) for g in ('men', 'women')}
 
 rows = ',\n'.join('  ' + json.dumps(p, ensure_ascii=False) for p in products)
 js = f"""/* GENERATED by tools/gen_products.py — do not edit by hand; edit the script and re-run.
    NGProducts: the full shop catalog ({len(products)} products).
    Row: [id, name, category, price, colors, sizes, stock, date, popularity, image, description,
-        rating (0 = no reviews yet), reviews, spec [[label, text | [features]]]]
+        rating (0 = no reviews yet), reviews, spec [[label, text | [features]]], gender (men|women)]
+   image = unique placeholder SVG per product (assets/img/products/<id>.svg)
    Category totals: {json.dumps(counts)} · availability: {json.dumps(avail)} */
 window.NGProducts = [
 {rows}
@@ -301,10 +382,15 @@ labels = {'hoodies': 'Hoodies', 'jackets': 'Jackets', 'tees': 'Tees', 'pants': '
 for c, label in labels.items():
     in_stock = sum(1 for p in products if p[2] == c and p[6] == 'in-stock')  # default filter: in-stock only
     html = re.sub(rf'{label} \(\d+\)', f'{label} ({in_stock})', html)
+for g, label in (('men', 'Men'), ('women', 'Women')):
+    n = sum(1 for p in products if p[14] == g and p[6] == 'in-stock')
+    html = re.sub(rf'value="{g}"><span>{label} \(\d+\)', f'value="{g}"><span>{label} ({n})', html)
 html = re.sub(r'In Stock \(\d+\)', f"In Stock ({avail['in-stock']})", html)
 html = re.sub(r'Pre-Order \(\d+\)', f"Pre-Order ({avail['pre-order']})", html)
 html = re.sub(r'data-apply-count>\d+<', f"data-apply-count>{avail['in-stock']}<", html)
 html = re.sub(r'data-count>\d+ Products<', f"data-count>{avail['in-stock']} Products<", html)
 part.write_text(html, encoding='utf-8')
 
-print(len(products), counts, avail)
+print(len(products), counts, avail, genders)
+for c in TARGET:
+    print(' ', c, {g: sum(1 for p in products if p[2] == c and p[14] == g) for g in ('men', 'women')})

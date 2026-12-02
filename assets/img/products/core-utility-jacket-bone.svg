@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Placeholder image: Core Utility Jacket — Bone">
+<rect width="800" height="800" fill="#e8e1d2"/>
+<g fill="#141414" opacity=".06"><path d="M102 0h70L-28 800h-70zM282 0h70L152 800h-70zM462 0h70L332 800h-70zM642 0h70L512 800h-70z"/></g>
+<text x="400" y="108" text-anchor="middle" fill="#ff5a00" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="4">/// NGA-199</text>
+<circle cx="366" cy="150" r="11" fill="#e8e1d2" stroke="#141414" stroke-opacity=".5" stroke-width="2"/><circle cx="400" cy="150" r="11" fill="#5d5d5b" stroke="#141414" stroke-opacity=".5" stroke-width="2"/><circle cx="434" cy="150" r="11" fill="#ff5a00" stroke="#141414" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(400 360) rotate(3) translate(-168 -168) scale(10.5)" fill="none" stroke="#141414" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 8.5 7 5 9.5 3.5 26l3.5.8 1.5-11V28h15V15.8l1.5 11 3.5-.8L27 9.5 23.5 7 20 4.5"/><path d="M12 4.5h8l-1.5 3.5L16 9.5 13.5 8z"/><path d="M16 9.5V28M12 4.5 13 12l3-2.5M20 4.5 19 12l-3-2.5M10.5 17h3.5M18 17h3.5M10.5 22h3.5M18 22h3.5"/></g>
+<text x="400" y="588" text-anchor="middle" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" letter-spacing="1"><tspan x="400" dy="0">CORE UTILITY</tspan><tspan x="400" dy="48">JACKET — BONE</tspan></text>
+<text x="400" y="712" text-anchor="middle" fill="#141414" fill-opacity=".6" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="4">MEN'S · JACKETS</text>
+<text x="400" y="746" text-anchor="middle" fill="#ff5a00" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="5">PLACEHOLDER</text>
+</svg>

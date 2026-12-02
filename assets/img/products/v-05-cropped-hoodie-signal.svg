@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Placeholder image: V-05 Cropped Hoodie — Signal">
+<rect width="800" height="800" fill="#ff5a00"/>
+<g fill="#141414" opacity=".06"><path d="M90 0h70L-40 800h-70zM270 0h70L140 800h-70zM450 0h70L320 800h-70zM630 0h70L500 800h-70z"/></g>
+<text x="400" y="108" text-anchor="middle" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="4">/// NGA-133</text>
+<circle cx="400" cy="150" r="11" fill="#ff5a00" stroke="#141414" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(400 360) rotate(5) translate(-168 -168) scale(10.5)" fill="none" stroke="#141414" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 5.5C10 6.5 9 8.5 9 11l-3.5 2L3 25.5l3.5 1 2-8.5V28h15V18l2 8.5 3.5-1L26.5 13 23 11c0-2.5-1-4.5-3.5-5.5"/><path d="M12.5 5.5c.8-1.2 2.1-1.8 3.5-1.8s2.7.6 3.5 1.8c1.2 1.8.6 4.6-1 6.2L16 14l-2.5-2.3c-1.6-1.6-2.2-4.4-1-6.2z"/><path d="M14.8 13v3.2M17.2 13v3.2M11 22.5h10M16 14v8.5"/></g>
+<text x="400" y="588" text-anchor="middle" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" letter-spacing="1"><tspan x="400" dy="0">V-05 CROPPED</tspan><tspan x="400" dy="48">HOODIE — SIGNAL</tspan></text>
+<text x="400" y="712" text-anchor="middle" fill="#141414" fill-opacity=".6" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="4">WOMEN'S · HOODIES</text>
+<text x="400" y="746" text-anchor="middle" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="5">PLACEHOLDER</text>
+</svg>

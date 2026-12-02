@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Placeholder image: Terrain Heavyweight Tee — Olive">
+<rect width="800" height="800" fill="#4b4f22"/>
+<g fill="#f2ede3" opacity=".06"><path d="M150 0h70L20 800h-70zM330 0h70L200 800h-70zM510 0h70L380 800h-70z"/></g>
+<text x="56" y="100" fill="#ff8a3d" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="4">/// NGA-033</text>
+<circle cx="700" cy="88" r="11" fill="#1c1c1c" stroke="#f2ede3" stroke-opacity=".5" stroke-width="2"/><circle cx="666" cy="88" r="11" fill="#5d5d5b" stroke="#f2ede3" stroke-opacity=".5" stroke-width="2"/><circle cx="632" cy="88" r="11" fill="#4b4f22" stroke="#f2ede3" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(400 350) rotate(-8) translate(-192 -192) scale(12)" fill="none" stroke="#f2ede3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 6.5 7 2.5 12.5l4 3 2.5-2.5V27h14V13l2.5 2.5 4-3L25.5 7 20 5c-.5 1.8-2 3-4 3s-3.5-1.2-4-3z"/><path d="M9 13V9M23 13V9"/></g>
+<text x="56" y="540" fill="#f2ede3" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" letter-spacing="1"><tspan x="56" dy="0">TERRAIN</tspan><tspan x="56" dy="50">HEAVYWEIGHT TEE —</tspan><tspan x="56" dy="50">OLIVE</tspan></text>
+<text x="56" y="726" fill="#f2ede3" fill-opacity=".6" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="4">MEN'S · TEES · PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Placeholder image: Core Chest Rig — Olive">
+<rect width="800" height="800" fill="#4b4f22"/>
+<g fill="#f2ede3" opacity=".06"><path d="M98 0h70L-32 800h-70zM278 0h70L148 800h-70zM458 0h70L328 800h-70z"/></g>
+<text x="56" y="100" fill="#ff8a3d" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="4">/// NGA-230</text>
+<circle cx="700" cy="88" r="11" fill="#ff5a00" stroke="#f2ede3" stroke-opacity=".5" stroke-width="2"/><circle cx="666" cy="88" r="11" fill="#4b4f22" stroke="#f2ede3" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(400 350) rotate(3) translate(-192 -192) scale(12)" fill="none" stroke="#f2ede3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h18a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2z"/><path d="M9 12C10 7 12.5 4.5 16 4.5S22 7 23 12"/><path d="M5 17.5h22"/><path d="M14 17.5v3h4v-3"/></g>
+<text x="56" y="590" fill="#f2ede3" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" letter-spacing="1"><tspan x="56" dy="0">CORE CHEST RIG —</tspan><tspan x="56" dy="50">OLIVE</tspan></text>
+<text x="56" y="726" fill="#f2ede3" fill-opacity=".6" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="4">MEN'S · ACCESSORIES · PLACEHOLDER</text>
+</svg>

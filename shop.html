@@ -39,6 +39,8 @@
       <nav class="site-nav" aria-label="Primary">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="shop.html" data-nav="shop" aria-current="page">Shop</a></li>
+          <li><a class="site-nav__link" href="shop.html?gender=men" data-gender-nav="men">Men</a></li>
+          <li><a class="site-nav__link" href="shop.html?gender=women" data-gender-nav="women">Women</a></li>
           <li><a class="site-nav__link" href="collections.html" data-nav="collections">Collections</a></li>
           <li><a class="site-nav__link" href="about.html" data-nav="about">About</a></li>
           <li><a class="site-nav__link" href="contact.html" data-nav="contact">Contact</a></li>
@@ -88,9 +90,11 @@
     <nav class="menu-overlay__nav" aria-label="Menu">
       <ul class="menu-overlay__list">
         <li style="--i:0"><a class="menu-overlay__link" href="shop.html" data-nav="shop" aria-current="page"><span class="menu-overlay__num">01</span>Shop</a></li>
-        <li style="--i:1"><a class="menu-overlay__link" href="collections.html" data-nav="collections"><span class="menu-overlay__num">02</span>Collections</a></li>
-        <li style="--i:2"><a class="menu-overlay__link" href="about.html" data-nav="about"><span class="menu-overlay__num">03</span>About</a></li>
-        <li style="--i:3"><a class="menu-overlay__link" href="contact.html" data-nav="contact"><span class="menu-overlay__num">04</span>Contact</a></li>
+        <li style="--i:1"><a class="menu-overlay__link" href="shop.html?gender=men" data-gender-nav="men"><span class="menu-overlay__num">02</span>Men</a></li>
+        <li style="--i:2"><a class="menu-overlay__link" href="shop.html?gender=women" data-gender-nav="women"><span class="menu-overlay__num">03</span>Women</a></li>
+        <li style="--i:3"><a class="menu-overlay__link" href="collections.html" data-nav="collections"><span class="menu-overlay__num">04</span>Collections</a></li>
+        <li style="--i:4"><a class="menu-overlay__link" href="about.html" data-nav="about"><span class="menu-overlay__num">05</span>About</a></li>
+        <li style="--i:5"><a class="menu-overlay__link" href="contact.html" data-nav="contact"><span class="menu-overlay__num">06</span>Contact</a></li>
       </ul>
     </nav>
     <p class="menu-overlay__foot">Streetwear <span aria-hidden="true">/</span> Techwear <span aria-hidden="true">/</span> Everyday</p>
@@ -164,7 +168,7 @@
           <nav class="shop-hero__crumbs" aria-label="Breadcrumb">
             <ol class="shop-hero__crumb-list">
               <li><a class="shop-hero__crumb-home" href="index.html" aria-label="Home">/</a></li>
-              <li><span aria-current="page">Shop</span></li>
+              <li><span aria-current="page" data-crumb>Shop</span></li>
             </ol>
           </nav>
 
@@ -256,6 +260,15 @@
                 <legend class="visually-hidden">Availability</legend>
                 <label class="check"><input type="checkbox" name="availability" value="in-stock" checked><span>In Stock (234)</span></label>
                 <label class="check"><input type="checkbox" name="availability" value="pre-order"><span>Pre-Order (26)</span></label>
+              </fieldset>
+            </details>
+
+            <details class="fgroup" open>
+              <summary class="fgroup__summary">Shop for<svg class="fgroup__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></summary>
+              <fieldset class="fgroup__body">
+                <legend class="visually-hidden">Shop for</legend>
+                <label class="check"><input type="checkbox" name="gender" value="men"><span>Men (123)</span></label>
+                <label class="check"><input type="checkbox" name="gender" value="women"><span>Women (111)</span></label>
               </fieldset>
             </details>
 
@@ -390,7 +403,7 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
           <div class="qv__media">
-            <img class="qv__img" src="assets/img/product-tech-hoodie.webp" width="675" height="666" alt="" decoding="async" data-qv-img>
+            <img class="qv__img" src="assets/img/products/v01-tech-hoodie.svg" width="800" height="800" alt="" decoding="async" data-qv-img>
             <span class="card__tag" data-qv-tag hidden>Pre-order</span>
           </div>
           <div class="qv__info">
