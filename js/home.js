@@ -1,5 +1,5 @@
 /* Home extras: "Most Wanted" chart (from window.NGProducts), category index counts,
-   Drop 08 hang-tag countdown, access-pass newsletter. */
+   Drop 08 hang-tag countdown. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -98,31 +98,5 @@
     };
     tick();
     timer = setInterval(tick, 1000);
-  }
-
-  /* ----------------------------------------------------- Access pass */
-  const form = $('[data-news-form]');
-  if (form) {
-    const input = form.querySelector('input[type="email"]');
-    const error = $('[data-news-error]', form);
-    const done = $('[data-news-done]');
-    const stubNo = document.querySelector('.hx-pass__stub span:last-child');
-    const show = (msg) => {
-      error.textContent = msg;
-      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    };
-    input.addEventListener('input', () => { if (error.textContent) show(''); });
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const v = input.value.trim();
-      if (!v) { show('Enter your email address.'); input.focus(); return; }
-      if (!input.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { show('Enter a valid email, like name@example.com.'); input.focus(); return; }
-      show('');
-      $('[data-news-echo]', done).textContent = v;
-      if (stubNo) stubNo.textContent = 'No. ' + String(1000 + Math.floor(Math.random() * 9000));
-      form.hidden = true;
-      done.hidden = false;
-      done.focus();
-    });
   }
 })();
