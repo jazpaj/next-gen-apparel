@@ -395,8 +395,15 @@
               <div class="qv__swatches" role="group" aria-labelledby="qv-color-label" data-qv-colors></div>
             </div>
             <div class="qv__opt">
-              <p class="qv__label" id="qv-size-label">Size <span class="qv__label-value" data-qv-size-name></span></p>
+              <div class="qv__label-row">
+                <p class="qv__label" id="qv-size-label">Size <span class="qv__label-value" data-qv-size-name></span></p>
+                <button class="qv__guide-btn" type="button" aria-expanded="false" aria-controls="qv-chart" data-qv-guide>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8.5h18v7H3z"/><path d="M7 8.5v3M11 8.5v4M15 8.5v3M19 8.5v4"/></svg>
+                  Size guide
+                </button>
+              </div>
               <div class="qv__sizes" role="group" aria-labelledby="qv-size-label" data-qv-sizes></div>
+              <div class="qv__chart" id="qv-chart" data-qv-chart hidden></div>
               <p class="qv__error" id="qv-size-error" role="alert" data-qv-error hidden>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2h.01"/></svg>
                 Select a size
@@ -573,6 +580,7 @@
   <script src="js/cart.js" defer></script>
   <script src="js/shop-hero.js" defer></script>
   <script src="js/products.js" defer></script>
+  <script src="js/size-chart.js" defer></script>
   <script src="js/shop-listing.js" defer></script>
   <script src="js/contact.js" defer></script>
 </body>

@@ -462,6 +462,7 @@
     qv.size = s;
     $$('[data-qv-size]', qvSizes).forEach((b) => b.setAttribute('aria-pressed', b.dataset.qvSize === s));
     $('[data-qv-size-name]', qvRoot).textContent = s ? `— ${s}` : '';
+    qvChart?.querySelectorAll('[data-col]').forEach((c) => c.classList.toggle('is-picked', c.dataset.col === s));
     if (s) showSizeError(false);
   }
   function pickColor(c) {
@@ -474,6 +475,61 @@
     qvAdd.classList.remove('is-added');
     qvAdd.textContent = QV_ADD_LABEL;
   }
+
+  /* Per-product size guide (inside the quick view) */
+  const qvGuideBtn = $('[data-qv-guide]', qvRoot);
+  const qvChart = $('[data-qv-chart]', qvRoot);
+  let chartUnit = 'in';
+  try { chartUnit = localStorage.getItem('nga-units') === 'cm' ? 'cm' : 'in'; } catch (e) { /* storage blocked */ }
+  const toCm = (v) => v.split('–').map((n) => String(Math.round(parseFloat(n) * 2.54))).join('–');
+  function renderChart() {
+    const p = BY_ID.get(qv.id);
+    if (!p) return;
+    const SC = window.NGSizeChart;
+    const fit = (p.spec.find(([k]) => k === 'Fit') || [])[1] || '';
+    const group = SC && SC.group[p.category];
+    if (!group || isOneSize(p)) {
+      qvChart.innerHTML = `<p class="qv__chart-title">${p.category === 'accessories' ? 'One size' : 'Sizing'}</p>
+        <p class="qv__chart-note">${p.name.match(/cap/i) ? 'Fits most — adjustable from 21.5 to 23.5 in (55–60 cm) head circumference.' : 'One size with an adjustable strap. Capacity and dimensions are listed under Product details.'}</p>
+        <a class="qv__chart-link" href="size-guide.html#accessories">Full size guide <span aria-hidden="true">→</span></a>`;
+      return;
+    }
+    const chart = SC.charts[`${p.gender}-${group}`];
+    const cols = SC.sizes.map((s, i) => [s, i]).filter(([s]) => p.sizes.includes(s));
+    const val = (v) => (chartUnit === 'cm' ? toCm(v) : v);
+    qvChart.innerHTML = `
+      <div class="qv__chart-head">
+        <p class="qv__chart-title">${chart.title} · body measurements (${chartUnit})</p>
+        <div class="qv__chart-units" role="group" aria-label="Units">
+          <button type="button" data-chart-unit="in" aria-pressed="${chartUnit === 'in'}">in</button>
+          <button type="button" data-chart-unit="cm" aria-pressed="${chartUnit === 'cm'}">cm</button>
+        </div>
+      </div>
+      <div class="qv__chart-scroll">
+        <table class="qv__chart-table">
+          <thead><tr><th scope="col"><span class="visually-hidden">Measurement</span></th>${cols.map(([s]) =>
+            `<th scope="col" data-col="${s}"${s === qv.size ? ' class="is-picked"' : ''}>${s}</th>`).join('')}</tr></thead>
+          <tbody>${chart.rows.map(([label, vals]) => `<tr><th scope="row">${label}</th>${cols.map(([s, i]) =>
+            `<td data-col="${s}"${s === qv.size ? ' class="is-picked"' : ''}>${val(vals[i])}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      </div>
+      ${fit ? `<p class="qv__chart-note"><strong>Fit:</strong> ${esc(fit)}</p>` : ''}
+      <a class="qv__chart-link" href="size-guide.html#${chart.anchor}">Full size guide &amp; how to measure <span aria-hidden="true">→</span></a>`;
+  }
+  function setGuide(open) {
+    qvChart.hidden = !open;
+    qvGuideBtn.setAttribute('aria-expanded', String(open));
+    if (open) renderChart();
+  }
+  qvGuideBtn.addEventListener('click', () => setGuide(qvChart.hidden));
+  qvChart.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-chart-unit]');
+    if (!b) return;
+    chartUnit = b.dataset.chartUnit;
+    try { localStorage.setItem('nga-units', chartUnit); } catch (err) { /* storage blocked */ }
+    renderChart();
+    qvChart.querySelector(`[data-chart-unit="${chartUnit}"]`)?.focus();
+  });
 
   function fillQv(p) {
     const [src, w, h] = p.img;
@@ -506,6 +562,7 @@
     setQty(1);
     resetAdd();
     syncQvWish();
+    setGuide(false);
   }
 
   const qvFocusables = () => $$('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])', qvPanel)

@@ -692,3 +692,32 @@
 
 .qv__details a { text-decoration: underline; text-decoration-color: var(--c-line-strong); text-underline-offset: 3px; transition: color var(--dur-fast); }
 .qv__details a:hover { color: var(--c-orange); }
+
+/* Quick view: size guide toggle + chart */
+.qv__label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.qv__guide-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-cream);
+  text-decoration: underline; text-decoration-color: var(--c-orange); text-underline-offset: 4px; text-decoration-thickness: 2px;
+}
+.qv__guide-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.qv__guide-btn:hover, .qv__guide-btn[aria-expanded="true"] { color: var(--c-orange); }
+.qv__chart { margin-top: 14px; padding: 14px 16px 16px; background: var(--c-surface); border-left: 3px solid var(--c-orange); }
+.qv__chart[hidden] { display: none; }
+.qv__chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.qv__chart-title { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-cream); }
+.qv__chart-units { display: inline-flex; border: 1px solid var(--c-line-strong); flex: none; }
+.qv__chart-units button { padding: 4px 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--c-muted); }
+.qv__chart-units button[aria-pressed="true"] { background: var(--c-cream); color: var(--c-ink); }
+.qv__chart-scroll { overflow-x: auto; margin-top: 10px; }
+.qv__chart-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.qv__chart-table th, .qv__chart-table td { padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--c-line); white-space: nowrap; }
+.qv__chart-table thead th { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--c-muted); }
+.qv__chart-table tbody th { text-align: left; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; padding-right: 8px; text-transform: uppercase; color: var(--c-muted); }
+.qv__chart-table tbody tr:last-child > * { border-bottom: 0; }
+.qv__chart-table .is-picked { background: color-mix(in srgb, var(--c-orange) 18%, transparent); color: var(--c-cream); }
+.qv__chart-table thead .is-picked { color: var(--c-orange); }
+.qv__chart-note { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--c-muted); }
+.qv__chart-note strong { color: var(--c-cream); }
+.qv__chart-link { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-cream); }
+.qv__chart-link:hover { color: var(--c-orange); }
