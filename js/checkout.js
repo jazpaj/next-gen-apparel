@@ -14,7 +14,7 @@
   const PROMOS = { NEXTGEN10: 0.10 };
   const PROMO_KEY = 'nga-promo';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const PHONE_RE = /^(?:09\d{9}|\+639\d{9})$/;
+  const PHONE_RE = /^(?:\+?1)?[2-9]\d{2}[2-9]\d{6}$/;  // US: (213) 555-0148, +1 213 555 0148
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const round2 = (n) => Math.round(n * 100) / 100;
   const $ = (sel, ctx = root) => ctx.querySelector(sel);
@@ -259,7 +259,7 @@
 
   const LABELS = {
     email: 'Email', firstName: 'First name', lastName: 'Last name', phone: 'Mobile number',
-    line1: 'Address', city: 'City / municipality', region: 'Province / region', postal: 'Postal code',
+    line1: 'Street address', city: 'City', region: 'State', postal: 'ZIP code',
   };
   const errorFor = (input) => {
     const v = input.value.trim();
@@ -271,13 +271,13 @@
       case 'lastName': return v ? '' : 'Please enter your last name.';
       case 'phone':
         if (!v) return 'Please enter your mobile number.';
-        return PHONE_RE.test(v.replace(/[\s-]/g, '')) ? '' : 'Enter a PH mobile number: 09XX XXX XXXX or +63 9XX XXX XXXX.';
+        return PHONE_RE.test(v.replace(/[\s().-]/g, '')) ? '' : 'Enter a 10-digit US phone number, like (213) 555-0148.';
       case 'line1': return v ? '' : 'Please enter your street address.';
-      case 'city': return v ? '' : 'Please enter your city or municipality.';
-      case 'region': return v ? '' : 'Please choose your province or region.';
+      case 'city': return v ? '' : 'Please enter your city.';
+      case 'region': return v ? '' : 'Please choose your state.';
       case 'postal':
-        if (!v) return 'Please enter your postal code.';
-        return /^\d{4}$/.test(v) ? '' : 'Postal codes in the Philippines have 4 digits.';
+        if (!v) return 'Please enter your ZIP code.';
+        return /^\d{5}(?:-\d{4})?$/.test(v) ? '' : 'Enter a 5-digit ZIP code, like 90013 (or ZIP+4, like 90013-1234).';
       default: return '';
     }
   };
@@ -312,8 +312,9 @@
     input.addEventListener('blur', () => { if (input.value.trim()) validate(input); });
   });
   form.elements.postal.addEventListener('input', (e) => {
-    const t = e.target, digits = t.value.replace(/\D/g, '').slice(0, 4);
-    if (t.value !== digits) t.value = digits;
+    const t = e.target, d = t.value.replace(/\D/g, '').slice(0, 9);
+    const zip = d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
+    if (t.value !== zip) t.value = zip;
   });
 
   const showErrors = (invalid) => {
@@ -374,9 +375,9 @@
         city: f.city.value.trim(),
         region: f.region.value,
         postal: f.postal.value.trim(),
-        country: 'Philippines',
+        country: 'United States',
       },
-      payment: 'cod',
+      payment: 'card-preview',
     });
     placed = true;
     promo = null;
@@ -451,7 +452,7 @@
     lede.append(
       document.createTextNode(`Your order is in${a.firstName ? ', ' + a.firstName : ''}. Updates go to `),
       el('strong', '', order.email),
-      document.createTextNode('. You’ll pay in cash when it arrives. (Preview store: no emails are sent and no payment is taken.)'),
+      document.createTextNode('. (Preview store: no emails are sent and your card is not charged.)'),
     );
     const num = el('div', 'co-ordernum');
     const numText = el('div');
@@ -480,7 +481,7 @@
     const addr = [
       `${a.firstName || ''} ${a.lastName || ''}`.trim(),
       a.line1, a.line2,
-      [a.city, a.region, a.postal].filter(Boolean).join(', '),
+      [[a.city, a.region].filter(Boolean).join(', '), a.postal].filter(Boolean).join(' '),  // US: Austin, TX 78701
       a.country, a.phone,
     ].filter(Boolean);
     const addrBody = el('div');
@@ -492,7 +493,7 @@
       detail('Contact', order.email, el('p', 'co-muted', `Placed ${placedOn}`)),
       detail('Ship to', addrBody),
       detail('Delivery', `${m.label} shipping`, shipCost, el('p', '', `Estimated ${fmtRange(eta.from, eta.to)}`)),
-      detail('Payment', order.payment === 'cod' ? 'Cash on delivery' : 'Card (preview)', el('p', 'co-muted', `Due on delivery: ${money(order.total)}`)),
+      detail('Payment', order.payment === 'cod' ? 'Cash on delivery' : 'Credit or debit card', el('p', 'co-muted', `${money(order.total)} · preview store, nothing charged`)),
     );
     const actions = el('div', 'co-confirm__actions');
     const track = `contact.html?order=${encodeURIComponent(order.id)}&email=${encodeURIComponent(order.email)}#track`;

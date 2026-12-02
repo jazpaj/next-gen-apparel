@@ -199,7 +199,7 @@ EXTRA = {
   'accessories': ['YKK zips and hardware', 'Woven /// label', 'Reinforced stitching at stress points'],
 }
 USE = {
-  'tees': ['Wear it alone through the Manila heat or under an overshirt when the night cools down.',
+  'tees': ['Wear it alone on a hot LA afternoon or under an overshirt when the night cools down.',
            'Pairs with wide cargos and a cap for the full uniform.',
            'Built thick enough to wear on its own, soft enough to sleep in.',
            'Holds its shape wash after wash — no twisting side seams.'],
@@ -207,11 +207,11 @@ USE = {
               'Layer it under a shell when the rain comes in sideways.',
               'Gets softer every wash without losing its structure.',
               'Pairs with tech joggers for a clean all-black fit.'],
-  'pants': ['Made to move — from the jeepney to the skate spot.',
+  'pants': ['Made to move — from the subway to the skate spot.',
             'Pockets sit flat when empty, so the silhouette stays clean.',
             'Pairs with a boxy tee and chunky sneakers.',
             'Tough enough for everyday wear, easy to wash and dry.'],
-  'jackets': ['Light enough to pack, tough enough for wet-season downpours.',
+  'jackets': ['Light enough to pack, tough enough for a surprise downpour.',
               'Cut to fit over a hoodie without bunching at the shoulders.',
               'Throw it on over anything — it does the heavy lifting.',
               'Built to take a beating and look better for it.'],
@@ -276,7 +276,7 @@ for p in products:
         spec.append(['Size', fit])
     spec.append(['Features', feats])
     spec.append(['Care', care_for(cat, fabric)])
-    spec.append(['Made', f"Designed in Manila. Produced in a run of {r.choice([150, 200, 250, 300, 400])} pieces."])
+    spec.append(['Made', f"Designed in Los Angeles. Produced in a run of {r.choice([150, 200, 250, 300, 400])} pieces."])
     p += [rating, reviews, spec]
 
 # ---------------------------------------------------------------- Gender

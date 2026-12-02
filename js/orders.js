@@ -12,7 +12,7 @@
      promo: "NEXTGEN10" | null,
      shippingMethod: "standard" | "express",
      address: { firstName, lastName, phone, line1, line2, city, region, postal, country },
-     payment: "cod" | "card-preview"
+     payment: "card-preview" (older orders may say "cod")
    }
 
    API (window.NGOrders):
@@ -45,7 +45,7 @@ window.NGOrders = window.NGOrders || (() => {
 
   // A sample order so tracking can be previewed without buying anything.
   const DEMO = {
-    id: 'NGA-100248', email: 'demo@nextgenapparel.ph', demo: true,
+    id: 'NGA-100248', email: 'demo@nextgenapparel.com', demo: true,
     createdAt: Date.now() - 2 * DAY - 5 * HOUR,
     items: [
       { id: 'v01-tech-hoodie', name: 'V-01 Tech Hoodie', price: 139, image: 'assets/img/products/v01-tech-hoodie.svg', size: 'M', color: 'Black', qty: 1 },
@@ -53,8 +53,8 @@ window.NGOrders = window.NGOrders || (() => {
     ],
     subtotal: 188, discount: 0, shipping: 0, total: 188, promo: null,
     shippingMethod: 'standard',
-    address: { firstName: 'Demo', lastName: 'Customer', phone: '', line1: '123 Sample St.', line2: '', city: 'Makati', region: 'Metro Manila', postal: '1200', country: 'Philippines' },
-    payment: 'cod',
+    address: { firstName: 'Demo', lastName: 'Customer', phone: '', line1: '1520 Sample Ave', line2: 'Apt 4B', city: 'Brooklyn', region: 'NY', postal: '11201', country: 'United States' },
+    payment: 'card-preview',
   };
 
   const all = () => load();
